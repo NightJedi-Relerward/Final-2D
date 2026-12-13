@@ -14,7 +14,6 @@ The second milestone building process was a lot more easier. The largest obstacl
 The game works really fluently, except some of the items and shelfs occurs above the UI. Maybe Ricky should fix it and it would be perfect
 
 #### Report 2
-#### Report 2
 I really enjoyed Ricky's room layout and the responsiveness of the directional kick animations, and the countdown timer adds great pacing to the round. Ricky also told me about the issue encounterd while debuging, and I agree with that AI is dumb on this lol
 
 ### Milestone 2

@@ -1,7 +1,12 @@
 using UnityEngine;
 
-// Write a timer that destroys the gameobject it's attached to when time is up.
-// Use this to remove your explosion VFX when they're done playing.
 public class TimedDestroy : MonoBehaviour
 {
+    [SerializeField] private float _lifetime = 1f; // 默认1秒后销毁
+
+    private void Start()
+    {
+        // 物体生成1秒后自动销毁
+        Destroy(gameObject, _lifetime);
+    }
 }

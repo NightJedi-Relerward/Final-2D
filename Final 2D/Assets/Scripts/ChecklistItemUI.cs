@@ -1,27 +1,42 @@
 using UnityEngine;
-using UnityEngine.UI;
 
 public class ChecklistItemUI : MonoBehaviour
 {
-    [SerializeField] private Image _itemImage;
-    [SerializeField] private Image _checkImage;
-    [SerializeField] private Sprite _filledCheckSprite;
-
+    public GameObject _checkIcon;
     public GameObject _requiredItem;
 
-    // ------------------------------------------------------------------------
-    public void SetItem (GameObject itemObject)
+    private bool _isFound = false;
+
+    private void Start()
     {
-        // Store the required itemObject in _requiredItem.
-
-        // Change our item sprite to the itemObject's SpriteRenderer's sprite.
-
+        if (_checkIcon != null)
+        {
+            _checkIcon.SetActive(false);
+        }
     }
 
-    // ------------------------------------------------------------------------
-    public void FoundItem ()
+    private void Update()
     {
-        // Change our checkbox sprite to the filled checkbox version.
+        // 同时兼容 Destroy 销毁 (== null) 和 SetActive 隐藏 (!activeInHierarchy)
+        if (!_isFound && (_requiredItem == null || !_requiredItem.activeInHierarchy))
+        {
+            FoundItem();
+        }
     }
 
+    public void SetItem(GameObject itemObject)
+    {
+        _requiredItem = itemObject;
+    }
+
+    public void FoundItem()
+    {
+        if (_isFound) return;
+        _isFound = true;
+
+        if (_checkIcon != null)
+        {
+            _checkIcon.SetActive(true);
+        }
+    }
 }

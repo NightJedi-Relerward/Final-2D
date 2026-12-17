@@ -6,37 +6,58 @@ public class HUD : MonoBehaviour
 {
     [SerializeField] private Transform _checklistParent;
     [SerializeField] private ChecklistItemUI _checklistItemPrefab;
-    // Add member variables for all of the Text you'll need to update.
+    [SerializeField] private TextMeshProUGUI _commonPointsText;
+    [SerializeField] private TextMeshProUGUI _uncommonPointsText;
+    [SerializeField] private TextMeshProUGUI _rarePointsText;
+    [SerializeField] private TextMeshProUGUI _timerText;
 
-    private List<ChecklistItemUI> _checklistItems;
-
-    // ------------------------------------------------------------------------
-    public void SetRequiredItems (List<GameObject> items)
+    private List<ChecklistItemUI> _checklistItems = new List<ChecklistItemUI>();
+    public void ResetPointsPlaceholder()
     {
-        // For every entry in 'items',
-        //      create a new ChecklistItemUI GameObject.
-        // Set its parent to _checklistParent.
-        // Use the correct method in ChecklistItemUI to setup its required item.
-        
+        if (_commonPointsText != null) _commonPointsText.text = "Common: ##";
+        if (_uncommonPointsText != null) _uncommonPointsText.text = "Uncommon: ##";
+        if (_rarePointsText != null) _rarePointsText.text = "Rare: ##";
+    }
+    public void SetRequiredItems(List<GameObject> items)
+    {
+        foreach (Transform child in _checklistParent)
+        {
+            Destroy(child.gameObject);
+        }
+        _checklistItems.Clear();
+
+        foreach (GameObject item in items)
+        {
+            ChecklistItemUI newItemUI = Instantiate(_checklistItemPrefab, _checklistParent);
+            newItemUI.SetItem(item);
+            _checklistItems.Add(newItemUI);
+        }
     }
 
-    // ------------------------------------------------------------------------
     public void KickedItem(GameObject item)
     {
-        // Find the ChecklistItem in _checklistItems whose required item is the
-        //      'item' input for this method.
-        // Tell that item we found it!
+        foreach (ChecklistItemUI uiItem in _checklistItems)
+        {
+            if (uiItem._requiredItem == item)
+            {
+                uiItem.FoundItem();
+                break;
+            }
+        }
     }
 
-    // ------------------------------------------------------------------------
-    public void UpdatePointsText (int commonPoints, int uncommonPoints, int rarePoints)
+    public void UpdatePointsText(int commonPoints, int uncommonPoints, int rarePoints)
     {
-        // Update all of the text.
+        if (_commonPointsText != null) _commonPointsText.text = "Common: " + commonPoints;
+        if (_uncommonPointsText != null) _uncommonPointsText.text = "Uncommon: " + uncommonPoints;
+        if (_rarePointsText != null) _rarePointsText.text = "Rare: " + rarePoints;
     }
 
-    // ------------------------------------------------------------------------
-    public void UpdateTimerText (float timeLeft)
+    public void UpdateTimerText(float timeLeft)
     {
-        // Update the timer text.
+        if (_timerText != null)
+        {
+            _timerText.text = timeLeft.ToString("F4");
+        }
     }
 }

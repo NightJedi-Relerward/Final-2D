@@ -1,44 +1,73 @@
 using UnityEngine;
 
-// Add an enum to represent an item's rarity.
+public enum Rarity
+{
+    Common,
+    Uncommon,
+    Rare
+}
 
 public class Kickable : MonoBehaviour
 {
     [SerializeField] private Rigidbody2D _rigidbody;
     [SerializeField] private GameObject _explosionVfxPrefab;
-    // Add a member variable to represent this item's rarity.
+    [SerializeField] private AudioClip _explosionSfx;
+
+    public Rarity rarity;
+    public int points;
+    public string itemName;
 
     private bool _wasKicked;
     private GameController _gameController;
 
-    // ------------------------------------------------------------------------
-    // You don't need to code in this method :)
-    private void Start ()
+    private void Start()
     {
-        _gameController = GameObject.FindFirstObjectByType<GameController>();
+        _gameController = GameObject.FindAnyObjectByType<GameController>();
+        if (_rigidbody == null) _rigidbody = GetComponent<Rigidbody2D>();
     }
 
-    // ------------------------------------------------------------------------
     public void Kick(Vector3 force)
     {
-        // Set the 'was kicked' flag.
+        if (_wasKicked) return;
+        _wasKicked = true;
 
-        // Add the input force to the rigidbody to make the item fly.
+        if (_rigidbody != null)
+        {
+            _rigidbody.AddForce(force, ForceMode2D.Impulse);
+        }
 
-        // Let the GameController know this object was kicked.
+        if (_gameController != null)
+        {
+            _gameController.Kicked(gameObject, rarity);
+        }
     }
 
-    // ------------------------------------------------------------------------
     private void OnCollisionEnter2D(Collision2D collision)
     {
-        // If this object was kicked, explode.
+        if (!_wasKicked) return;
+        if (!collision.gameObject.CompareTag("Player"))
+        {
+            Explode();
+        }
     }
 
-    // ------------------------------------------------------------------------
     private void Explode()
     {
-        // Create the explosion VFX.
+        if (_explosionVfxPrefab != null)
+        {
+            Instantiate(_explosionVfxPrefab, transform.position, Quaternion.identity);
+        }
 
-        // Destroy this item.
+        if (_explosionSfx != null && Camera.main != null)
+        {
+            AudioSource.PlayClipAtPoint(_explosionSfx, Camera.main.transform.position);
+        }
+
+        if (_gameController != null)
+        {
+            _gameController.RemoveItemFromList(gameObject);
+        }
+
+        Destroy(gameObject);
     }
 }

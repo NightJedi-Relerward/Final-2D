@@ -1,26 +1,27 @@
 # GDIM 31 Final: 2D
 ## Devlogs
 ### Milestone 1
-TODO.
+  The first phase of the Final project was a really challenging experience for me. I not only encountered mechanic issues that took me long to solve, but was also strucked by the system error when saving files. Kicking mechanic and the associated UI tracking system really took me long to realize. Initially, when the player pressed the Space key, the player's animation would play, but the item wouldn't fly. I tried using a `BoxCollider2D` with `Is Trigger` on the `KickLeft` and `KickRight` child objects of the player, and calling `OnTriggerEnter2D` in the `KickAttack` script to apply force using `Rigidbody2D.AddForce`. However, the item was still not moving, and sometimes the player would just push the item around instead of kicking it. I check the collider boxes, settings for kickables, the player object, and examine again and again for the codes to see where did I neglect.Eventually, I broke the issue down step by step by tracing the collision flow from input to physics execution. I finally figured out what was happenning: the KickLeft and KickRight trigger hitboxes were either not staying enabled long enough during the kick animation window or were missing proper tag/component checks (TryGetComponent<Kickable>), and the box disappeared in the start after its lifetime ends but didn't appear again. Once I adjusted the hitbox activation timing, the items eventually turned out being kickables to fly around when being kicked.
+  Additionally, I faced an issue where the UI (Checklist, Timer, and HUD) was not anchoring correctly to the screen and was moving with the camera. At first it was the layer issues. Even if I select the layers for the objects under canvas to be on UI layer, they still got covered by other items and frames in the scene. Later I figured out that I also need to adjust the layers at the sorting layer for the children objects. And for the anchoring issues, at first the UIs were always attaching to the sprite scene and not having fixed position on the camera. I've tried to adjust this in the canvas inspector and asked AI about this. However AI was pretty missleading and were always advising me to use the screen space for the render mode, and even wanting to to change the codings to show. Later I found out if I want the UIs to move with player interface, I change the canvas render mode to the camera instead of the scene since the interface area of the player is actually the camera area.
+  And the most severe problem that I've encounter was on the WebGL building. I think it might be week 5 or week 4, when I finished my Mingame for that week, I build the WebGL to upload my minigame to itchio as usual. However, and error occured at the left bottom of the console. At first I thought it was some sort of subtle issues relate to formatting or something and try to rebuild it again. However, the warning disabled me from any other operations. I looked for AI, Unity community and even asked professor to help at the office hour, but it eventually can't work and I have to delete the whole app in order to work on new projects otherwise it keep warning in every project I opened. The issues of WebGL building even persist after I redownload the app and the whole program file. I was really upset that time and missed some of the minigames since I can't upload. I should find some other ways to either submit my work via email to Porfessor Linden or our TA, or either come to the office our to directly show my project for credit. I didn't worked out the best solution at that time to get my full credits. However, in the end of semester, when I update my windows, I finally saw where the issue was: the windows safety system recognize the WebGL form to be some how threatening the computer since one of the updates. This give me a hard lesson on being a coder or game developer should be familiar with their own device systems. Not knowing really well would cause issue like this to be lagging and really affecting one's process.
 
 ### Milestone 2
-TODO.
+The second milestone building process was a lot more easier. The largest obstacle for me was the particle effects for the explosion. At first I forgot to add it, and in the process of testing it, the particles didn't apper when the explosion happens insde the background scene, but it has the particles outside of the background when hitting the air walls on the sides. At first I thought it was the layer issue, and try to adjust layer, sorting layer and order in layer but it still did not showed up. Later after I browsed throught the class slides, I recognized that it might be related to my particles material. In the Inspector for mat_explosion_particles, the Color Mode was set to Multiply and the Rendering Mode was set to Cutout. Because Multiply blending multiplies the particle color with the background color, the bright particles effectively blended into the light-colored floor tiles and became invisible, only showing up against the darker background outside the walls. After I switch to another visible materia, it finally worked.
 
 ## Playtesting Reports
 ### Milestone 1
 #### Report 1
-TODO.
+The game works really fluently, except some of the items and shelfs occurs above the UI. Maybe Ricky should fix it and it would be perfect
 
 #### Report 2
-TODO.
+I really enjoyed Ricky's room layout and the responsiveness of the directional kick animations, and the countdown timer adds great pacing to the round. Ricky also told me about the issue encounterd while debuging, and I agree with that AI is dumb on this lol
 
 ### Milestone 2
 #### Report 1
-TODO.
+The game works well and I think it achieves most of the criteria. But I think Ruiqi might forget to add the particles to the project somehow. After fixing this it would be perfect.
 
 #### Report 2
-TODO.
-
+I really like Ricky's desgin for multiple spawn point in the scene so that items would not only spawn at the top and not fall to other shelves.
 ## Open-Source Assets
 - [Interior sprites](https://rcpstd.itch.io/interior-tileset-asset-pack-16x16)
 - [Ninja cat sprites](https://opengameart.org/content/cat-fighter-sprite-sheet)
